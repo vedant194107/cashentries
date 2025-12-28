@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar Starts -->
+    <nav class="navbar">
+        <div class="logo-section">
+            <div class="logo-box">
+                <div class="logo-icon">
+                    <div class="logo-square"></div>
+                    <div class="logo-square"></div>
+                    <div class="logo-square"></div>
+                </div>
+                <span class="logo-text">Dayala's</span>
+                <span class="registered">®</span>
+            </div>
+        </div>
+
+        <div class="nav-items">
+            <div class="dropdown">
+                <a href="master.html">Master ▾</a>
+                <div class="dropdown-content">
+                    <a href="contactbook.html">Contact Book</a>
+                </div>
+            </div>
+
+            <a href="entry.html">Entry</a>
+            <a href="reports.html">Reports</a>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="top-actions">
+            <button class="btn btn-add">＋ Add New</button>
+            <a class="button" href="index.html">← Back</a>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+
+    <!-- Drawer -->
+    <div class="drawer" id="drawer">
+        <div class="drawer-header">
+            <h3>Add New Cash Entry</h3>
+            <span class="close-btn" onclick="closeDrawer()">×</span>
+        </div>
+
+        <div class="drawer-body">
+
+            <!-- 🔥 CONTACT NAME (AUTO FROM CONTACT BOOK) -->
+            <div class="form-group">
+                <label>* Contact Name</label>
+                <input 
+                    type="text" 
+                    id="contactName" 
+                    list="contactList"
+                    placeholder="Select contact"
+                    autocomplete="off"
+                    required
+                >
+                <datalist id="contactList"></datalist>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>* Amount</label>
+                    <input type="text" id="amount" placeholder="₹" required>
+                </div>
+
+                <div class="form-group">
+                    <label>* Transaction Type</label>
+                    <select id="type" required>
+                        <option>Credit</option>
+                        <option>Debit</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>* Transaction Sub Type</label>
+                <select id="subType" required>
+                    <option>Select a Transaction Sub-Type</option>
+                    <option value="Customer Payment">Customer Payment</option>
+                    <option value="Customer Advance">Customer Advance</option>
+                    <option value="Supplier Payment">Supplier Payment</option>
+                    <option value="Supplier Advance">Supplier Advance</option>
+                    <option value="Expense">Expense</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>* Date</label>
+                    <input type="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Ref No</label>
+                    <input type="text" placeholder="Enter here...">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>* Remarks</label>
+                <textarea id="remarks" placeholder="Enter here..." required></textarea>
+            </div>
+
+        </div>
+
+        <div class="drawer-footer">
+            <button class="btn-cancel" onclick="closeDrawer()">Cancel</button>
+            <button class="btn-create" id="submitBtn" type="button">Create</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="index.js"></script>
+
+    <!-- Entry List -->
+    <div class="list-card">
+        <div class="filters">
+            <div class="date-range">
+                <input type="text" value="01-04-2025">
+                <span>~</span>
+                <input type="text" value="31-03-2026">
+            </div>
+            <button class="btn search">🔍 Search</button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Contact Name</th>
+                        <th>Type</th>
+                        <th>Debit</th>
+                        <th>Credit</th>
+                        <th>Closing Balance</th>
+                        <th>Sub Type</th>
+                    </tr>
+                </thead>
+                <tbody id="entryTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>
